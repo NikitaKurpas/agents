@@ -1,0 +1,7 @@
+interface:
+  display_name: "Prototype"
+  short_description: "Settle a design decision with a throwaway prototype"
+  default_prompt: "Use $prototype to build throwaway variants for this decision and recommend one."
+
+policy:
+  allow_implicit_invocation: false

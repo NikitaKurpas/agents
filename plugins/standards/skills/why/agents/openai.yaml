@@ -1,0 +1,7 @@
+interface:
+  display_name: "Why"
+  short_description: "Explain design decisions from the record"
+  default_prompt: "Use $why to explain why this code works the way it does, citing the commits and PRs."
+
+policy:
+  allow_implicit_invocation: false

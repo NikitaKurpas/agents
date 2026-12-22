@@ -1,0 +1,7 @@
+interface:
+  display_name: "Separate before serializing"
+  short_description: "Remove shared writes before adding locks"
+  default_prompt: "Use $principle-separate-before-serializing-shared-state to remove shared writes from this design."
+
+policy:
+  allow_implicit_invocation: false
