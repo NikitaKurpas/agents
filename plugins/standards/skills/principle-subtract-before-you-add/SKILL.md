@@ -13,8 +13,8 @@ Make simplification a continual investment. Leave the design slightly simpler an
 - Sequence removal before construction
 - Cut before you polish (get to the minimum before investing in quality)
 - Design for observed usage, not speculative edge cases
-- Handle an edge case in proportion to its likelihood and impact: a rare failure with serious consequences earns handling, a theoretical one doesn't
+- Handle an edge case in proportion to its likelihood and cost. A rare failure with serious consequences earns handling. A theoretical one doesn't
 - No speculative validators, parsers, or guards beyond what the spec demands
 - Simplify prompts (remove redundant instructions, excessive templates)
 - When a reference has no novel content, delete it rather than leaving a stub
-- Code is redundant when what it provides exists elsewhere or its role is gone, not merely when nothing uses it. If a consumer stopped using it, check whether that consumer is the defect
+- Code is redundant when what it provides exists elsewhere or its role is gone, not just when nothing uses it. If a consumer stopped using it, check whether the consumer is the bug

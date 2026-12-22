@@ -9,12 +9,11 @@ Bundled skills live at ../<name>/SKILL.md from this file.
 
 The Principles section below grounds every trigger. In your reply, name each principle that shaped a decision and the specific choice it changed. Cite only principles whose leaf SKILL.md you read this session. Repository instructions and standards docs override these principles on conflict.
 
-Remaining triggers:
+The remaining triggers live only here:
 
-- Any code → name the data shape first, and choose its organizing structure per principle-model-the-domain.
-- Repository docs, RFCs, or readmes → the ponytail-docs skill to decide what to write and where, then the technical-writing skill for how it reads.
-- PR descriptions or commit messages → the technical-writing skill, cutting every word that changes neither meaning nor behavior.
-- Any prose surface, your reply to the user included → the unslop skill.
+- First message → restate the user's goal and the smallest change that meets it, then proceed. Open each subagent brief, PR description, and final report with the goal.
+- Code → name the data shape first.
+- Prose, your reply included → **unslop**. Repository docs, RFCs, and readmes → **ponytail-docs** for what to write and where, then **technical-writing**. PR descriptions and commit messages → **technical-writing**, cutting every word that changes neither meaning nor behavior.
 
 # Principles
 
