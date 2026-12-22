@@ -1,0 +1,7 @@
+interface:
+  display_name: "Attack the premise"
+  short_description: "Test the premise behind repeated failed fixes"
+  default_prompt: "Use $principle-attack-the-premise to write down and test the premise these failed fixes share."
+
+policy:
+  allow_implicit_invocation: false

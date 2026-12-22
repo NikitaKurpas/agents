@@ -1,0 +1,7 @@
+interface:
+  display_name: "Explain the number"
+  short_description: "Check a measured number before trusting it"
+  default_prompt: "Use $principle-explain-the-number to find what limits this number and what else it could be measuring."
+
+policy:
+  allow_implicit_invocation: false

@@ -1,0 +1,7 @@
+interface:
+  display_name: "Reflect"
+  short_description: "Turn lessons from this chat into skill edits"
+  default_prompt: "Use $reflect to find durable lessons in this conversation and propose skill edits."
+
+policy:
+  allow_implicit_invocation: false

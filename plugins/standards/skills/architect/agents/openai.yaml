@@ -1,0 +1,7 @@
+interface:
+  display_name: "Architect"
+  short_description: "Sketch two designs before writing code"
+  default_prompt: "Use $architect to trace what this change touches and compare two designs before coding."
+
+policy:
+  allow_implicit_invocation: false
