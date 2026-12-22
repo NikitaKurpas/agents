@@ -1,53 +1,51 @@
 # Removing tests
 
-Use when checking a test for junk patterns or before deleting one.
+Use when you check a test for junk patterns or before you delete one.
 
 ## Junk patterns
 
-Check new and existing tests for these patterns:
+- Runs code and checks no result.
+- Compares a value with itself, or with a copy made the same way.
+- Copies a file list, manifest, or export list into the expected result instead of checking an independent requirement.
+- Matches exact source text, imports, or strings that can change without changing behavior.
+- Checks private helpers or exact calls that a public-interface test already covers.
+- Repeats a scenario without covering a different failure.
+- Keeps unused production code, or exposes internals, only for the test.
+- Computes the expected value with the function under test.
+- Mocks the result that the real code should produce.
+- Uses one mock for different APIs and hides how they differ.
+- Feeds data that skips the decision, state change, or ordering the test claims to check.
+- Checks a store the code under test never writes.
+- Checks a setting or flag without exercising the behavior it promises.
+- Passes a failure case because an unrelated check rejects the input first.
+- Has a name that claims more than its inputs and assertions show.
 
-- Running code without checking a result.
-- Comparing a value with itself or with a copy made the same way.
-- Copying a file list, manifest, or export list into expected results without checking an independent requirement.
-- Matching exact source text, imports, or strings that can change without affecting behavior.
-- Checking private helpers or exact calls when a public-interface test already covers the behavior.
-- Repeating the same scenario without covering a different failure.
-- Keeping unused production code or exposing internal details solely for tests.
-- Computing expected values with the function being tested.
-- Using mocks that produce the result the real code should produce.
-- Using the same mock for different APIs in a way that hides differences in their behavior.
-- Supplying test data that skips the decision, state change, or ordering the test claims to check.
-- Checking a data store that the code under test never writes to.
-- Checking a setting or feature flag without exercising the behavior it promises.
-- Passing a failure-case test because an unrelated check rejects the input first.
-- Using a test name that claims more than its inputs and assertions demonstrate.
-
-You MUST NOT add tests that match these patterns unless they independently protect a requirement described under [Tests worth keeping](#tests-worth-keeping). For existing tests, investigate before deleting: matching a pattern alone does not prove the test is unnecessary.
+Never add a test that matches a pattern unless it also protects a requirement under [Tests worth keeping](#tests-worth-keeping). A pattern alone doesn't prove an existing test is unnecessary. Investigate first.
 
 ## Tests worth keeping
 
-Keep tests that independently protect a real requirement, including public APIs, protocols, stored data, migrations, security, platform behavior, packaging, or architecture.
+Keep a test that protects a real requirement on its own: a public API, a protocol, stored data, a migration, security, platform behavior, packaging, or architecture.
 
-- Keep call-order checks when the order affects observable behavior.
-- Keep regression tests that catch a realistic bug.
-- Keep source checks when source structure is itself a requirement and the check survives unrelated renaming or reorganization.
-- Keep exact text or byte comparisons when that output is part of the contract.
-- Investigate tests that fail before your change as possible product bugs. Do not delete them to make the suite pass.
+- A call-order check, when the order changes what users observe.
+- A regression test that catches a realistic bug.
+- A source check, when the structure is itself a requirement and the check survives unrelated renames.
+- An exact text or byte comparison, when that output is the contract.
+- A test that failed before your change. Investigate it as a possible product bug. Don't delete it to make the suite pass.
 
-A slow or static test can still be valuable. Refactoring sensitivity is a reason to inspect a test, not automatic permission to remove it.
+A slow or static test can still be worth keeping. Sensitivity to refactoring is a reason to inspect a test, not to remove it.
 
-## Before removing a test
+## Before you remove a test
 
-Read the applicable repository instructions, the complete test, the code it exercises, and overlapping tests. Trace enough callers and dependencies to understand the behavior. Check relevant history and how the test runs in CI. Inspect dependency code or documentation when the test relies on that dependency's behavior.
+Read the repository's instructions, the whole test, the code it exercises, and the tests that overlap it. Trace enough callers and dependencies to understand the behavior. Check its history and how CI runs it. When it relies on a dependency's behavior, read that dependency's code or docs.
 
-Before removing a test, you MUST record the following in the review or change description:
+Before you remove it, record in the review or change description:
 
 - The test's name and location.
-- Which failures it can detect.
-- Which production callers use the code it covers.
-- Which remaining test covers the same risk, or why that risk no longer applies.
-- Why the test and any supporting code were added.
-- Which supporting code, if any, becomes unused after removal.
-- The removal risk and the checks needed to verify the change.
+- The failures it can detect.
+- The production callers of the code it covers.
+- The remaining test that covers the same risk, or why the risk is gone.
+- Why the test and its support code were added.
+- The support code that becomes unused.
+- The removal risk and the checks that verify the change.
 
-Keep uncertain cases and report the missing evidence. Work in small groups of related changes. Remove unused test support only after checking its callers. Move useful assertions into the test responsible for that behavior. Measure success by confidence and maintainability, not deleted tests or lines.
+Keep a test when the evidence is uncertain, and report what is missing. Work in small groups of related changes. Remove unused test support only after you check its callers. Move a useful assertion into the test that owns that behavior. Judge success by confidence and maintainability, not by deleted tests or lines.

@@ -9,8 +9,8 @@ disable-model-invocation: true
 Make the compiler reject impossible states, mismatched primitives, and unhandled variants.
 
 - **Brand semantic primitives.** If two arguments share a primitive type but mean different things, give each its own type. Validate once at creation.
-- **One value for alternatives.** Model exclusive states as one enum or union, not flags or nested optionals. Encode required order and valid inputs in the signature.
-- **Make errors branchable.** Return errors callers can branch on. Use the language's optional or result type, not sentinel values.
+- **One value for alternatives.** Exclusive states are one enum or union, not flags or nested optionals. The signature encodes required order and valid inputs.
+- **Branchable errors.** Return an error callers can branch on, as the language's optional or result type, never a sentinel value.
 - **External data is untyped until parsed.** JSON, RPC payloads, CLI args, config, environment variables, and database rows go through a parse function at the boundary that returns the typed model.
 - **Derive types from authoritative schemas.** When a schema file owns a shape, derive the type from it instead of hand-rolling a parallel one.
 

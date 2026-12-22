@@ -11,11 +11,11 @@ Reader load is the work a reader must do to understand code. It has two independ
 - Collapse layers that only forward: wrappers with one caller, adapters with no second implementation, pass-through methods. Inline them.
 - Shrink state scope: returns over mutations, locals over fields, fields over module state, module state over globals. Derive instead of sync.
 - Name an invariant once at the boundary, not in every consumer.
-- **Name what a thing is of.** A name answers "of what?" without a trip to the definition: `readEntitlements`, not `read`; `hasResolvedPlan`, not `hasResolved`. A wrapper around a platform API reuses the platform's name for the same concept.
-- **Let names carry meaning.** One term per concept, domain words for domain concepts. Rename when a name hides intent or needs a comment to explain it.
-- **Make mutation visible.** Separate queries from mutations, split boolean mode switches into separate operations, and keep parameters few.
-- **Comment what code can't say:** rationale, constraints, warnings, external contracts. If a comment explains control flow, fix the structure instead.
-- **Restructure code you have to defend.** If a line needs an argument for why it is not redundant, the next reader will doubt it too. Change the shape until the question does not come up.
-- Treat a file near 500 lines as a prompt to check cohesion, not a required split.
+- Name what a thing is of: `readEntitlements`, not `read`. A wrapper around a platform API keeps the platform's name.
+- Use one term per concept, in the domain's words. Rename a name that hides intent or needs a comment.
+- Separate queries from mutations, split boolean mode flags into separate operations, and keep parameters few.
+- Comment only what code can't say: rationale, constraints, warnings, external contracts. A comment that explains control flow means the structure is wrong.
+- If a line needs a defense for why it isn't redundant, change the shape until nobody asks.
+- A file near 500 lines is a prompt to check cohesion, not a rule to split it.
 
 The test: can a new reader answer "where does X come from?" and "what can change X?" in under 30 seconds? If not, cut layers or cut state.

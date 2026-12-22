@@ -15,6 +15,6 @@ Judge each test against two imagined edits:
 
 Keep a test that catches the first edit and survives the second. Rewrite or delete the rest. Drive the code through its public interface with a concrete input, and derive the expected value from the requirement. What an external service receives is behavior. A call to an internal helper is not. Pair "this never happens" with a case where it does happen. Assert the error type that callers branch on, not the message.
 
-Before adding a test, name the realistic bug it catches and why existing tests miss it. Don't add exports, flags, or interfaces only for tests unless they substantially simplify setup or isolate a third-party dependency. Control time, randomness, and external services; timing tests wait on events or a controlled clock, not sleeps.
+Before adding a test, name the realistic bug it catches and why existing tests miss it. Add no export, flag, or interface only for a test, unless it greatly simplifies setup or isolates a third-party dependency. Control time, randomness, and external services. A timing test waits on an event or a controlled clock, never a sleep.
 
-To check a test against known junk patterns, or before deleting one, read [removing-tests.md](references/removing-tests.md).
+Before deleting a test, or to check one for junk patterns, read [removing-tests.md](references/removing-tests.md).
